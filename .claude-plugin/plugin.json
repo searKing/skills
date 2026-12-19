@@ -1,0 +1,18 @@
+{
+  "name": "dobby",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.0",
+  "description": "Build working UIs from screenshots and resume work across sessions with HANDOFF.md.",
+  "author": {
+    "name": "Haixin Chen",
+    "url": "https://github.com/searKing"
+  },
+  "repository": "https://github.com/searKing/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "screenshot",
+    "ui",
+    "handoff"
+  ]
+}
