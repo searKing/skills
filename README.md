@@ -57,3 +57,5 @@ claude plugin validate .claude-plugin/marketplace.json
 ```
 
 The link tests use a temporary checkout and home directory. The manifest checks require Claude Code.
+
+Release steps, the other agent install commands, and the skills.sh and Claude directory listings are in [docs/publishing.md](docs/publishing.md).
