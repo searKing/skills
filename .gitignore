@@ -1,1 +1,5 @@
 mattpocock-skills/
+
+# Project-scoped output from `npx skills add`.
+.agents/
+skills-lock.json
