@@ -9,6 +9,7 @@ Agent skills for building UIs from screenshots and resuming work across sessions
 | [`/screenshot-to-ui`](skills/screenshot-to-ui/SKILL.md) | Automatic or manual | Implement a working UI from one or more screenshots in the current project. |
 | [`/handoff`](skills/handoff/SKILL.md) | Manual only | Write or update `HANDOFF.md` at the project root with verified progress, pitfalls and next steps. |
 | [`/takeover`](skills/takeover/SKILL.md) | Manual only | Read `HANDOFF.md`, check the current state and wait for confirmation unless asked to proceed. |
+| [`/roast`](skills/roast/SKILL.md) | Manual only | Deliver an unfiltered roast based on past sessions, matching the user's session language. |
 
 Attach screenshots and ask the agent to build the UI, or run `/screenshot-to-ui` with optional constraints. Screenshots provided only for analysis, review, debugging or text extraction do not request implementation.
 
@@ -25,7 +26,7 @@ claude plugin marketplace add searKing/skills
 claude plugin install dobby@searking
 ```
 
-The full commands are `/dobby:screenshot-to-ui`, `/dobby:handoff` and `/dobby:takeover`. Use these if a short name conflicts with another command.
+The full commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, `/dobby:takeover`, and `/dobby:roast`. Use these if a short name conflicts with another command.
 
 To update manually:
 
