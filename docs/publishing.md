@@ -70,7 +70,7 @@ npx skills add searKing/skills -g -a cursor -s '*' -y
 
 The installed commands have no plugin prefix: `/screenshot-to-ui`, `/handoff`, `/takeover`, `/how`, `/why`, `/teach`, `/learn`, and `/roast`. Attaching screenshots and asking for the interface also triggers `screenshot-to-ui`.
 
-For another agent, replace `cursor` with its name, or omit `-a` and `-y` to choose interactively. Omit `-g` to install into the current project instead of the user account. Run `npx skills update -g` for skills that are already installed, and run `add` again when a new skill directory appears. Do not also install `dobby@searking` into the same agent.
+For another agent, replace `cursor` with its name, or omit `-a` and `-y` to choose interactively. Omit `-g` to install into the current project instead of the user account. Run `npx skills update -g` for skills that are already installed. When a new skill directory appears, run `npx skills update -g --discover` to install it from the tracked source, or run `add` again. Do not also install `dobby@searking` into the same agent.
 
 ## Local development
 

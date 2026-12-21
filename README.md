@@ -45,7 +45,7 @@ claude plugin update dobby@searking
 npx skills@latest add searKing/skills
 ```
 
-Select the skills and agents to install. Run `npx skills@latest update` for installed skills and repeat `add` for new ones.
+Select the skills and agents to install. Run `npx skills@latest update` for installed skills. When a source you already installed gains a new skill, run `npx skills@latest update --discover` to install it, or repeat `add`.
 
 ## Local development
 
