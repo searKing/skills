@@ -2,7 +2,7 @@
   "name": "dobby",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
-  "description": "Build working UIs from screenshots and resume work across sessions with HANDOFF.md.",
+  "description": "Build working UIs from screenshots, understand code, and resume work across sessions with HANDOFF.md.",
   "author": {
     "name": "Haixin Chen",
     "url": "https://github.com/searKing"

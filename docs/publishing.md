@@ -23,7 +23,7 @@ From inside a Claude Code session, one command adds the marketplace and installs
 /plugin install dobby --marketplace searKing/skills
 ```
 
-Open a new session if the commands do not appear. The qualified commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, and `/dobby:takeover`. This marketplace is the repository itself. It does not appear in Anthropic's plugin directory until someone submits it there.
+Open a new session if the commands do not appear. The qualified commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, `/dobby:takeover`, `/dobby:how`, `/dobby:why`, `/dobby:teach`, `/dobby:learn`, and `/dobby:roast`. This marketplace is the repository itself. It does not appear in Anthropic's plugin directory until someone submits it there.
 
 Update from a shell with:
 
@@ -68,7 +68,7 @@ Cursor has no install command inside the chat. Run this in a terminal, then open
 npx skills add searKing/skills -g -a cursor -s '*' -y
 ```
 
-The installed commands have no plugin prefix: `/screenshot-to-ui`, `/handoff`, and `/takeover`. Attaching screenshots and asking for the interface also triggers `screenshot-to-ui`.
+The installed commands have no plugin prefix: `/screenshot-to-ui`, `/handoff`, `/takeover`, `/how`, `/why`, `/teach`, `/learn`, and `/roast`. Attaching screenshots and asking for the interface also triggers `screenshot-to-ui`.
 
 For another agent, replace `cursor` with its name, or omit `-a` and `-y` to choose interactively. Omit `-g` to install into the current project instead of the user account. Run `npx skills update -g` for skills that are already installed, and run `add` again when a new skill directory appears. Do not also install `dobby@searking` into the same agent.
 

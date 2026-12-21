@@ -1,6 +1,6 @@
 # <img src=".claude-plugin/icon.png" width="36" height="36" alt=""> dobby
 
-Agent skills for building UIs from screenshots and resuming work across sessions.
+Agent skills for building UIs from screenshots, understanding code, and resuming work across sessions.
 
 ## Usage
 
@@ -8,12 +8,16 @@ Agent skills for building UIs from screenshots and resuming work across sessions
 | --- | --- | --- |
 | [`/screenshot-to-ui`](skills/screenshot-to-ui/SKILL.md) | Automatic or manual | Implement a working UI from one or more screenshots in the current project. |
 | [`/handoff`](skills/handoff/SKILL.md) | Manual only | Write or update `HANDOFF.md` at the project root with verified progress, pitfalls and next steps. |
-| [`/takeover`](skills/takeover/SKILL.md) | Manual only | Read `HANDOFF.md`, check the current state and wait for confirmation unless asked to proceed. |
+| [`/takeover`](skills/takeover/SKILL.md) | Manual only | Read `HANDOFF.md` (or recall recent session, git, and merge-request context when missing, stale, or scoped to a topic), verify current state and wait for confirmation. |
+| [`/how`](skills/how/SKILL.md) | Manual only | Explain how a subsystem, code path or ownership boundary works from the current codebase. |
+| [`/why`](skills/why/SKILL.md) | Manual only | Trace why code is shaped a certain way from Git commits and the remote's merge requests and issues (GitHub, GitLab, or other self-hosted Git forges). |
+| [`/teach`](skills/teach/SKILL.md) | Manual only | Combine `/how` and `/why` into one plain explanation at your pace without editing code. |
+| [`/learn`](skills/learn/SKILL.md) | Manual only | Capture durable lessons from the current session into `AGENTS.md`/`LESSONS.md` or existing skills after approval. |
 | [`/roast`](skills/roast/SKILL.md) | Manual only | Deliver an unfiltered roast based on past sessions, matching the user's session language. |
 
 Attach screenshots and ask the agent to build the UI, or run `/screenshot-to-ui` with optional constraints. Screenshots provided only for analysis, review, debugging or text extraction do not request implementation.
 
-To switch sessions, run `/handoff` before leaving and `/takeover` in the new session. Both skills set `disable-model-invocation: true` for agents that support it. Reports and handoff notes default to English. The UI keeps the project's language.
+To switch sessions, run `/handoff` before leaving and `/takeover` in the new session. Every skill except `screenshot-to-ui` sets `disable-model-invocation: true` for agents that support it. Reports and handoff notes default to English. The UI keeps the project's language.
 
 ## Install
 
@@ -26,7 +30,7 @@ claude plugin marketplace add searKing/skills
 claude plugin install dobby@searking
 ```
 
-The full commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, `/dobby:takeover`, and `/dobby:roast`. Use these if a short name conflicts with another command.
+The full commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, `/dobby:takeover`, `/dobby:how`, `/dobby:why`, `/dobby:teach`, `/dobby:learn`, and `/dobby:roast`. Use these if a short name conflicts with another command.
 
 To update manually:
 
