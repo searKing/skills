@@ -1,6 +1,6 @@
 # <img src=".claude-plugin/icon.png" width="36" height="36" alt=""> dobby
 
-Shared agent skills for engineering, verification, session handoff, code understanding and screenshot-to-UI work. This repository is the source of Dobby's embedded skill snapshot and the `dobby@searking` plugin.
+Shared agent skills for engineering, verification, session handoff, code understanding and screenshot-to-UI work. This repository is the source of [Dobby's embedded skills](#dobby) and the `dobby@searking` plugin.
 
 ## Usage
 
@@ -31,7 +31,32 @@ Choose one method per agent to avoid duplicates. Clone the repository into a sep
 
 ### Dobby
 
-The nine embedded skills work offline. Install `dobby@searking` for the full catalog, including `how`, `why`, `teach`, `roast` and `screenshot-to-ui`. Installed skills override matching built-ins; uninstalling restores the embedded versions. Check the installed version before replacing an existing plugin.
+**Already using Dobby?** Run `/skills` in an interactive session. Skills marked `built-in` work offline without installing this plugin. The bundled set depends on your Dobby version. Builds with the nine-skill snapshot include `ambitious-engineering`, `batch`, `debug`, `grill-me`, `handoff`, `learn`, `simplify`, `takeover` and `verify`.
+
+**Install or upgrade Dobby itself.** The CLI is distributed separately to users with access. Download the Dobby release archive for your OS and CPU, verify it against `checksums.txt`, then extract `dobby` (or `dobby.exe`) into a directory on your `PATH`. Run `dobby version` to confirm. To refresh the built-ins, upgrade the CLI with `dobby update` or install a newer release. If you build from source, run `make dev-build` in the updated Dobby checkout and use `./dobby` instead of `dobby` below.
+
+**Install the full catalog** to add `how`, `why`, `teach`, `roast` and `screenshot-to-ui`, or to use newer skills without waiting for a CLI release. With Dobby installed, you only need Git and access to this public skills repository. First check which marketplaces and plugins you already have:
+
+```bash
+dobby plugin marketplace list
+dobby plugin list
+```
+
+If `searking` is **not** listed, register it once with `dobby plugin marketplace add searKing/skills`. Builds with the built-in marketplace skip this step. A listed marketplace does not mean the plugin is installed. If `dobby` is already installed from this marketplace, skip to the update command.
+
+```bash
+dobby plugin install dobby@searking
+```
+
+**Update the plugin** from this repository's `main` branch:
+
+```bash
+dobby plugin update dobby@searking
+```
+
+This refreshes the marketplace and replaces the installed plugin. `dobby plugin marketplace update searking` alone only refreshes the catalog. Neither command changes the skills embedded in the CLI.
+
+Restart Dobby after installing or updating, then run `/skills` to check which copy is active. The plugin overrides matching built-ins. To return to the bundled versions, run `dobby plugin uninstall dobby` and restart. Other user or workspace overrides still apply.
 
 ### Claude Code
 

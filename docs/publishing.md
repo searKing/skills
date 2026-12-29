@@ -8,6 +8,10 @@ The version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json
 
 Use one method for each agent. Installing the plugin and copying the skills both leaves every skill twice. Clone this repository into its own directory. Do not clone it over `~/.agents` or `~/.claude`.
 
+### Dobby
+
+See [Dobby installation and updates](../README.md#dobby) for the CLI and optional plugin. Users update bundled skills by upgrading Dobby, and installed skills with `dobby plugin update dobby@searking`. The [snapshot refresh](#refresh-dobbys-embedded-subset) is a maintainer step only.
+
 ### Claude Code
 
 From a shell:
@@ -115,7 +119,7 @@ The link test uses a temporary checkout and home directory. Validation requires 
 
 ## Refresh Dobby's embedded subset
 
-Edit the shared `skills/<name>/SKILL.md` here, never the generated snapshot in `openai-agents-go`. Keep the shared text portable: a client may append user arguments instead of expanding variables and may not supply a session ID. After committing, run `make skills-sync SKILLS_REF=<commit-or-tag>` in the sibling `openai-agents-go` checkout, followed by `make skills-check` and its tests. Review the snapshot and lockfile together. Publish the source revision before distributing a Dobby release that references it. Updating the marketplace alone does not replace embedded skills.
+Edit the shared `skills/<name>/SKILL.md` here, never the generated snapshot in Dobby. Keep the shared text portable: a client may append user arguments instead of expanding variables and may not supply a session ID. After committing, run `make skills-sync SKILLS_REF=<commit-or-tag>` in the sibling Dobby checkout, followed by `make skills-check` and its tests. Review the snapshot and lockfile together. Publish the source revision before distributing a Dobby release that references it. Updating the marketplace alone does not replace embedded skills.
 
 ## skills.sh
 
