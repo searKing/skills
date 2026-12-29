@@ -8,11 +8,11 @@ The version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json
 
 Use one method for each agent. Installing the plugin and copying the skills both leaves every skill twice. Clone this repository into its own directory. Do not clone it over `~/.agents` or `~/.claude`.
 
-### Dobby
+### [Dobby](https://github.com/searKing/openai-agents-go/blob/main/cmd/dobby/README.md)
 
 See [Dobby installation and updates](../README.md#dobby) for the CLI and optional plugin. Users update bundled skills by upgrading Dobby, and installed skills with `dobby plugin update dobby@searking`. The [snapshot refresh](#refresh-dobbys-embedded-subset) is a maintainer step only.
 
-### Claude Code
+### [Claude Code](https://code.claude.com/docs/en/plugins/install)
 
 From a shell:
 
@@ -36,15 +36,16 @@ claude plugin marketplace update searking
 claude plugin update dobby@searking
 ```
 
-### Codex
+### [Codex](https://developers.openai.com/plugins/build/plugins)
 
 ```bash
 codex plugin marketplace add searKing/skills
+codex plugin add dobby@searking
 ```
 
-Codex reads `.claude-plugin/marketplace.json` from the repository.
+Codex reads `.claude-plugin/marketplace.json` from the repository. Refresh the catalog with `codex plugin marketplace upgrade searking`.
 
-### GitHub Copilot
+### [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing)
 
 ```bash
 copilot plugin marketplace add searKing/skills
@@ -64,9 +65,9 @@ Once, add this to `~/.copilot/settings.json`:
 }
 ```
 
-### Cursor and other agents
+### [Cursor](https://cursor.com/docs/skills) and other agents
 
-Cursor has no install command inside the chat. Run this in a terminal, then open a new session:
+Cursor has no install command inside the chat. Run this in a terminal, then open a new session. The installer is the [skills CLI](https://www.skills.sh/docs/cli):
 
 ```bash
 npx skills add searKing/skills -g -a cursor -s '*' -y
@@ -108,11 +109,11 @@ The link test uses a temporary checkout and home directory. Validation requires 
    claude plugin tag --push
    ```
 
-   For version `0.1.0`, this creates the annotated tag `dobby--v0.1.0` at `HEAD`. Preview it with `claude plugin tag --dry-run`.
+   For version `0.2.0`, this creates the annotated tag `dobby--v0.2.0` at `HEAD`. Preview it with `claude plugin tag --dry-run`.
 5. Publish the GitHub release:
 
    ```bash
-   gh release create dobby--v0.1.0 --title "dobby 0.1.0" --notes "Release notes"
+   gh release create dobby--v0.2.0 --title "dobby 0.2.0" --notes "Release notes"
    ```
 
    Replace both occurrences of the version. The repository must stay public for the install commands and directory checks to work.
