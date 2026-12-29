@@ -2,7 +2,7 @@
 
 This repository is the plugin `dobby` in the `searking` marketplace. The public install name is `dobby@searking`. Keep the plugin name stable: an existing install is recorded under that name, and another public plugin already uses the name `dobby`.
 
-The version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` must be the same. The current release is `0.1.0`, tagged `dobby--v0.1.0`.
+The version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` must be the same. The manifests describe the source version, not necessarily a published release. Tags use `dobby--v<version>`.
 
 ## Install
 
@@ -23,7 +23,7 @@ From inside a Claude Code session, one command adds the marketplace and installs
 /plugin install dobby --marketplace searKing/skills
 ```
 
-Open a new session if the commands do not appear. The qualified commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, `/dobby:takeover`, `/dobby:how`, `/dobby:why`, `/dobby:teach`, `/dobby:learn`, and `/dobby:roast`. This marketplace is the repository itself. It does not appear in Anthropic's plugin directory until someone submits it there.
+Open a new session if the commands do not appear. Qualify any command as `/dobby:<skill>`. This marketplace is the repository itself. It does not appear in Anthropic's plugin directory until someone submits it there.
 
 Update from a shell with:
 
@@ -68,7 +68,7 @@ Cursor has no install command inside the chat. Run this in a terminal, then open
 npx skills add searKing/skills -g -a cursor -s '*' -y
 ```
 
-The installed commands have no plugin prefix: `/screenshot-to-ui`, `/handoff`, `/takeover`, `/how`, `/why`, `/teach`, `/learn`, and `/roast`. Attaching screenshots and asking for the interface also triggers `screenshot-to-ui`.
+The installed commands have no plugin prefix. See the invocation table in the README. Attaching screenshots and asking for the interface also triggers `screenshot-to-ui`.
 
 For another agent, replace `cursor` with its name, or omit `-a` and `-y` to choose interactively. Omit `-g` to install into the current project instead of the user account. Run `npx skills update -g` for skills that are already installed. When a new skill directory appears, run `npx skills update -g --discover` to install it from the tracked source, or run `add` again. Do not also install `dobby@searking` into the same agent.
 
@@ -112,6 +112,10 @@ The link test uses a temporary checkout and home directory. Validation requires 
    ```
 
    Replace both occurrences of the version. The repository must stay public for the install commands and directory checks to work.
+
+## Refresh Dobby's embedded subset
+
+Edit the shared `skills/<name>/SKILL.md` here, never the generated snapshot in `openai-agents-go`. Keep the shared text portable: a client may append user arguments instead of expanding variables and may not supply a session ID. After committing, run `make skills-sync SKILLS_REF=<commit-or-tag>` in the sibling `openai-agents-go` checkout, followed by `make skills-check` and its tests. Review the snapshot and lockfile together. Publish the source revision before distributing a Dobby release that references it. Updating the marketplace alone does not replace embedded skills.
 
 ## skills.sh
 

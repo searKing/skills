@@ -9,8 +9,8 @@
     {
       "name": "dobby",
       "source": "./",
-      "version": "0.1.0",
-      "description": "Build working UIs from screenshots, understand code, and resume work across sessions with HANDOFF.md.",
+      "version": "0.2.0",
+      "description": "Engineering, verification, session handoff, code understanding and screenshot-to-UI skills.",
       "category": "productivity",
       "keywords": [
         "dobby",

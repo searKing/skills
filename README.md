@@ -1,27 +1,37 @@
 # <img src=".claude-plugin/icon.png" width="36" height="36" alt=""> dobby
 
-Agent skills for building UIs from screenshots, understanding code, and resuming work across sessions.
+Shared agent skills for engineering, verification, session handoff, code understanding and screenshot-to-UI work. This repository is the source of Dobby's embedded skill snapshot and the `dobby@searking` plugin.
 
 ## Usage
 
 | Skill | Invocation | Purpose |
 | --- | --- | --- |
+| [`/ambitious-engineering`](skills/ambitious-engineering/SKILL.md) | Automatic or manual | Choose and measure ambitious targets without compromising correctness. |
+| [`/batch`](skills/batch/SKILL.md) | Manual only | Partition migrations safely, accounting for shared files and generated outputs. |
+| [`/debug`](skills/debug/SKILL.md) | Manual only | Diagnose before editing; include a fix only when requested. |
+| [`/grill-me`](skills/grill-me/SKILL.md) | Automatic or manual | Challenge a design with up to three independent questions per round. |
+| [`/simplify`](skills/simplify/SKILL.md) | Automatic or manual | Review or simplify a scoped change without altering behavior. |
+| [`/verify`](skills/verify/SKILL.md) | Automatic or manual | Verify behavior, build, lint and tests with fresh evidence. |
 | [`/screenshot-to-ui`](skills/screenshot-to-ui/SKILL.md) | Automatic or manual | Implement a working UI from one or more screenshots in the current project. |
 | [`/handoff`](skills/handoff/SKILL.md) | Manual only | Write or update `HANDOFF.md` at the project root with verified progress, pitfalls and next steps. |
 | [`/takeover`](skills/takeover/SKILL.md) | Manual only | Read `HANDOFF.md` (or recall recent session, git, and merge-request context when missing, stale, or scoped to a topic), verify current state and wait for confirmation. |
 | [`/how`](skills/how/SKILL.md) | Manual only | Explain how a subsystem, code path or ownership boundary works from the current codebase. |
 | [`/why`](skills/why/SKILL.md) | Manual only | Trace why code is shaped a certain way from Git commits and the remote's merge requests and issues (GitHub, GitLab, or other self-hosted Git forges). |
 | [`/teach`](skills/teach/SKILL.md) | Manual only | Combine `/how` and `/why` into one plain explanation at your pace without editing code. |
-| [`/learn`](skills/learn/SKILL.md) | Manual only | Capture durable lessons from the current session into `AGENTS.md`/`LESSONS.md` or existing skills after approval. |
+| [`/learn`](skills/learn/SKILL.md) | Manual only | Capture durable lessons in project guidance or skill sources after approval. |
 | [`/roast`](skills/roast/SKILL.md) | Manual only | Deliver an unfiltered roast based on past sessions, matching the user's session language. |
 
 Attach screenshots and ask the agent to build the UI, or run `/screenshot-to-ui` with optional constraints. Screenshots provided only for analysis, review, debugging or text extraction do not request implementation.
 
-To switch sessions, run `/handoff` before leaving and `/takeover` in the new session. Every skill except `screenshot-to-ui` sets `disable-model-invocation: true` for agents that support it. Reports and handoff notes default to English. The UI keeps the project's language.
+To switch sessions, run `/handoff` before leaving and `/takeover` in the new session. Manual-only skills set `disable-model-invocation: true` for agents that support it. Reports and handoff notes default to English. The UI keeps the project's language.
 
 ## Install
 
 Choose one method per agent to avoid duplicates. Clone the repository into a separate directory, never over `~/.agents` or `~/.claude`.
+
+### Dobby
+
+The nine embedded skills work offline. Install `dobby@searking` for the full catalog, including `how`, `why`, `teach`, `roast` and `screenshot-to-ui`. Installed skills override matching built-ins; uninstalling restores the embedded versions. Check the installed version before replacing an existing plugin.
 
 ### Claude Code
 
@@ -30,7 +40,7 @@ claude plugin marketplace add searKing/skills
 claude plugin install dobby@searking
 ```
 
-The full commands are `/dobby:screenshot-to-ui`, `/dobby:handoff`, `/dobby:takeover`, `/dobby:how`, `/dobby:why`, `/dobby:teach`, `/dobby:learn`, and `/dobby:roast`. Use these if a short name conflicts with another command.
+Use `/dobby:<skill>` (for example `/dobby:debug`) if a short name conflicts with another command.
 
 To update manually:
 
